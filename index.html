@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Martini - Planejamento de Performance</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        
+        :root {
+            --brand-orange: #f97316;
+            --brand-black: #000000;
+        }
+
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: #000000; 
+            color: #e2e8f0;
+            margin: 0;
+            padding: 0;
+        }
+
+        .dark-card {
+            background-color: #111111;
+            border: 1px solid #222222;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+        }
+
+        .checkbox-custom:checked + label {
+            text-decoration: line-through;
+            color: #64748b;
+        }
+
+        .status-badge {
+            font-size: 0.65rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .pulse-border {
+            border: 2px solid var(--brand-orange);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(249, 115, 22, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); }
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #000; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--brand-orange); }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col border-t-4 border-orange-600">
+
+    <!-- Navegação Superior -->
+    <nav class="bg-black border-b border-zinc-800 px-6 py-5 text-white">
+        <div class="max-w-5xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div>
+                    <span class="font-extrabold text-2xl tracking-tighter uppercase italic">Martini <span class="text-orange-600">Multimarcas</span></span>
+                    <p class="text-[10px] font-bold text-zinc-500 tracking-[0.3em] -mt-1 uppercase text-white">Carlos Soares & Edson</p>
+                </div>
+            </div>
+            <div class="text-[10px] font-black text-orange-500 uppercase tracking-[0.2em] border border-orange-500/30 px-3 py-1 rounded">
+                Gestão G30
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow max-w-5xl mx-auto w-full px-4 py-8">
+        
+        <!-- DESTAQUE: Pit Stop G30 Pro -->
+        <div class="mb-8 bg-zinc-900 border border-orange-500/50 rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-6 pulse-border text-white">
+            <div class="flex items-center gap-5">
+                <div class="bg-orange-600 p-4 rounded-xl text-white shadow-lg shadow-orange-900/20">
+                    <i class="fas fa-play text-2xl"></i>
+                </div>
+                <div>
+                    <p class="text-[10px] font-black text-orange-500 uppercase tracking-[0.2em]">Treinamento Intensivo</p>
+                    <h2 class="text-2xl font-black text-white uppercase tracking-tighter italic">Pit Stop G30 Pro</h2>
+                    <p class="text-zinc-400 text-sm font-medium italic">Definição de formato com a equipe (Edson)</p>
+                </div>
+            </div>
+            <div class="text-center sm:text-right bg-black/40 px-6 py-3 rounded-xl border border-zinc-800 max-w-xs">
+                <p class="text-xl font-black text-orange-500 uppercase tracking-tighter italic">27 e 28 de Janeiro</p>
+                <p class="text-[10px] text-zinc-500 uppercase tracking-tight font-bold leading-tight">alinhar com o time se irão assistir ao vivo 18:30 ou posteriormente conteúdo gravado</p>
+            </div>
+        </div>
+
+        <header class="mb-10 text-center text-white">
+            <h1 class="text-3xl font-extrabold tracking-tight mb-2 uppercase italic">Gestão de Performance Martini</h1>
+            <p class="text-zinc-400 font-medium italic">Foco em Giro de Estoque e Conversão de Visitas</p>
+        </header>
+
+        <!-- Plano de Ação Operacional -->
+        <div class="dark-card rounded-2xl overflow-hidden border border-zinc-800 text-white">
+            <div class="p-6 border-b border-zinc-800 bg-zinc-900/50 flex items-center justify-between">
+                <h2 class="text-xl font-black text-white flex items-center gap-3 uppercase tracking-tight italic">
+                    <i class="fas fa-rocket text-orange-500"></i> Ações Prioritárias Martini
+                </h2>
+            </div>
+            
+            <div class="p-4 space-y-3">
+                
+                <!-- Giro de Estoque Antigo -->
+                <div class="group flex items-center gap-4 p-4 rounded-xl hover:bg-zinc-800/50 transition-all border border-transparent hover:border-zinc-800 border-orange-500/20 bg-orange-500/5">
+                    <input type="checkbox" id="t_giro" class="checkbox-custom w-6 h-6 rounded border-zinc-700 bg-zinc-900 text-orange-600 focus:ring-orange-500 cursor-pointer">
+                    <label for="t_giro" class="flex-1 cursor-pointer">
+                        <span class="block text-orange-500 font-bold uppercase text-xs tracking-widest italic text-white">Giro de Estoque Parado - Ação de Desova</span>
+                        <div class="space-y-2 mt-1">
+                            <span class="text-zinc-100 text-sm font-semibold italic block">Criar conteúdos de oportunidade única e tráfego pago focado nos modelos antigos.</span>
+                            <ul class="text-[11px] text-zinc-400 list-disc pl-4 space-y-1 font-medium italic text-white">
+                                <li>Posicionamento no pátio: remanejar modelos parados para locais de destaque que valorizem a visualização do cliente.</li>
+                                <li>Estratégia de Bonificação: implementar prêmio extra para o vendedor que realizar a venda de carros parados em estoque.</li>
+                            </ul>
+                        </div>
+                    </label>
+                    <span class="status-badge bg-orange-600 text-white border border-orange-500">ESTRATÉGICO</span>
+                </div>
+
+                <!-- Resgate de Leads -->
+                <div class="group flex items-center gap-4 p-4 rounded-xl hover:bg-zinc-800/50 transition-all border border-transparent hover:border-zinc-800 border-emerald-500/20 bg-emerald-500/5">
+                    <input type="checkbox" id="t_database" class="checkbox-custom w-6 h-6 rounded border-zinc-700 bg-zinc-900 text-emerald-600 focus:ring-emerald-500 cursor-pointer">
+                    <label for="t_database" class="flex-1 cursor-pointer">
+                        <span class="block text-emerald-500 font-bold uppercase text-xs tracking-widest italic text-white">Análise e Resgate de Leads por Categoria</span>
+                        <span class="text-zinc-100 text-sm font-semibold italic block">Analisar a base de dados e identificar clientes que buscam modelos dentro da categoria do estoque atual.</span>
+                        <span class="text-zinc-400 text-[11px] mt-1 block leading-relaxed font-medium italic text-white">Objetivo: Resgate ativo de clientes com interesse represado em modelos similares.</span>
+                    </label>
+                    <span class="status-badge bg-emerald-600 text-white border border-emerald-500">INTELIGÊNCIA</span>
+                </div>
+
+                <!-- Follow-up de Agendamento -->
+                <div class="group flex items-center gap-4 p-4 rounded-xl hover:bg-zinc-800/50 transition-all border border-transparent hover:border-zinc-800">
+                    <input type="checkbox" id="t_followup" class="checkbox-custom w-6 h-6 rounded border-zinc-700 bg-zinc-900 text-orange-600 focus:ring-orange-500 cursor-pointer">
+                    <label for="t_followup" class="flex-1 cursor-pointer">
+                        <span class="block text-zinc-100 font-bold group-hover:text-orange-500 transition-colors uppercase text-xs tracking-widest italic text-white">Follow-up Ativo de Agendamentos (Vendedor)</span>
+                        <span class="text-zinc-500 text-sm italic text-white">Ligar para confirmar sem dar opção de "não". Vendedor se apresenta para gerar vínculo e aumentar visitas.</span>
+                    </label>
+                    <span class="status-badge bg-zinc-800 text-zinc-400 text-white">COMERCIAL</span>
+                </div>
+
+                <!-- Replicação de Conteúdo -->
+                <div class="group flex items-center gap-4 p-4 rounded-xl hover:bg-zinc-800/50 transition-all border border-transparent hover:border-zinc-800">
+                    <input type="checkbox" id="t_replica" class="checkbox-custom w-6 h-6 rounded border-zinc-700 bg-zinc-900 text-orange-600 focus:ring-orange-500 cursor-pointer text-white">
+                    <label for="t_replica" class="flex-1 cursor-pointer">
+                        <span class="block text-zinc-100 font-bold group-hover:text-orange-500 transition-colors uppercase text-xs tracking-widest italic text-white">Replicação de Mentoria (Carlos Soares)</span>
+                        <span class="text-zinc-500 text-sm italic text-white">Carlos Soares replicar conteúdos do Guga (Liderança/Gestão) de forma personalizada para a equipe.</span>
+                    </label>
+                    <span class="status-badge bg-zinc-800 text-zinc-400 text-white">GESTÃO</span>
+                </div>
+
+                <!-- Estratégia de Live -->
+                <div class="group flex items-center gap-4 p-4 rounded-xl hover:bg-zinc-800/50 transition-all border border-transparent hover:border-zinc-800">
+                    <input type="checkbox" id="t_live" class="checkbox-custom w-6 h-6 rounded border-zinc-700 bg-zinc-900 text-orange-600 focus:ring-orange-500 cursor-pointer text-white">
+                    <label for="t_live" class="flex-1 cursor-pointer">
+                        <span class="block text-zinc-100 font-bold group-hover:text-orange-500 transition-colors uppercase text-xs tracking-widest italic text-white">Lives com Prova Social</span>
+                        <span class="text-zinc-500 text-sm italic text-white">Divulgar lives com antecedência e incluir depoimentos de clientes que compraram via live.</span>
+                    </label>
+                    <span class="status-badge bg-zinc-800 text-zinc-400 text-white">MARKETING</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alocação de Foco -->
+        <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4 text-white">
+            <div class="bg-zinc-900 border border-zinc-800 p-6 rounded-2xl">
+                <div class="flex items-center gap-3 mb-2">
+                    <div class="w-8 h-8 rounded-full bg-orange-600 flex items-center justify-center font-bold text-xs shadow-lg shadow-orange-900/20">CS</div>
+                    <p class="text-xs font-bold text-white uppercase italic">Carlos Soares: Liderança</p>
+                </div>
+                <p class="text-[10px] text-zinc-500 leading-relaxed uppercase text-white">Responsável por replicar o conteúdo técnico de forma personalizada para prender a atenção do time.</p>
+            </div>
+            <div class="bg-zinc-900 border border-zinc-800 p-6 rounded-2xl">
+                <div class="flex items-center gap-3 mb-2">
+                    <div class="w-8 h-8 rounded-full bg-zinc-700 flex items-center justify-center font-bold text-xs">ED</div>
+                    <p class="text-xs font-bold text-white uppercase italic">Edson: Operacional & Time</p>
+                </div>
+                <p class="text-[10px] text-zinc-500 leading-relaxed uppercase text-white">Monitorar o follow-up das visitas, o giro de estoque antigo e o resgate de leads da base.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="mt-auto text-center text-zinc-600 text-[10px] py-8 uppercase tracking-[0.2em]">
+        <p>Dashboard de Performance Comercial | Martini Multimarcas</p>
+    </footer>
+
+</body>
+</html>
